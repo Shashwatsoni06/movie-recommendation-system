@@ -119,7 +119,10 @@ def recommend(movie):
 
     movie_indices = [i[0] for i in sim_scores]
 
-    return df['title'].iloc[movie_indices]
+    # FIX
+    valid_indices = [i for i in movie_indices if i < len(df)]
+
+    return df['title'].iloc[valid_indices]
 
 
 # ----------------------------
